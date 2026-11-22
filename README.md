@@ -28,7 +28,7 @@ The backtrace runs through `vm_page_free_list` and `vm_object_sleep`, usually fr
 
 - It only knows the image by the string `cbmr_driver` inside it. If Lenovo renames it, the driver finds nothing and only reserves the default range.
 - It doesn't stop the BIOS from loading the image. It cleans up after it.
-- Tested on one model and one BIOS version.
+- Tested on one model and one BIOS version. Not every Legion needs it: the owner of a Legion 5 15IRX10 reports no panic of this kind without the driver ([his comment](https://github.com/AZYsGithub/legion-15irx10-hackintosh/issues/1#issuecomment-6942047295)).
 - It only handles the cbmr image. The same panic at another address is another leftover page: a Legion Y7000 2019 (BIOS BHCN45WW) panicked on page `0x1000c8000`, where OpenShell showed no image, and reserving that one page in `config.plist` (UEFI > ReservedMemory: Address `0x1000C8000`, Size 4096, Type Reserved) stopped the panics in a first test ([#2](https://github.com/watchthelight-labs/WTLLegionCbmrFix/issues/2)). Take the address from your own panic log.
 
 ## Installation
