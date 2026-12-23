@@ -21,9 +21,13 @@ jobs:
         with:
           name: LegionCbmrFix
           path: out/LegionCbmrFix.efi
+      # the zip holds the driver and the LICENSE; the script fails if either is missing
+      - run: |
+          bash tests/package_test.sh
+          tools/package.sh out/LegionCbmrFix.efi LegionCbmrFix.zip
       - if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd out && zip ../LegionCbmrFix-${GITHUB_REF_NAME}.zip LegionCbmrFix.efi && cd ..
+          mv LegionCbmrFix.zip LegionCbmrFix-${GITHUB_REF_NAME}.zip
           gh release upload "$GITHUB_REF_NAME" LegionCbmrFix-${GITHUB_REF_NAME}.zip
